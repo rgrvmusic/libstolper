@@ -11,7 +11,7 @@ Control library for the KORG KAOSS DJ (USB vendor `0944`, product `0301`).
 - Decodes both decks, mixer controls, touch platters, buttons and knobs.
 - Handles channel maps 6/7/8 and 5/6/7.
 - Wakes the unit from standby with a short silent USB audio burst.
-- Builds LED note and CC messages.
+- Builds LED note and CC messages, and clears all LEDs at startup.
 - Audio channel map: master on channels 1-2, cue/PFL on channels 3-4,
   plus a header-only master/cue interleave helper.
 

@@ -229,3 +229,20 @@ void kaossdj_led_cc(KaossLink *link, int deck, uint8_t cc, bool on) {
     const int len = kaossdj_led_cc_message(ch, cc, on, msg);
     send_msg(link, msg, len);
 }
+
+void kaossdj_clear_leds(KaossLink *link) {
+    if (!link || link->fd < 0) return;
+    for (int deck = -1; deck <= 1; deck++) {
+        const int ch = kaossdj_decoder_channel(&link->dec, deck);
+        for (int note = 0x0B; note <= 0x43; note++) {
+            uint8_t msg[3];
+            kaossdj_led_note_message(ch, (uint8_t)note, false, msg);
+            send_msg(link, msg, 3);
+        }
+        for (int cc = 20; cc <= 29; cc++) {
+            uint8_t msg[3];
+            kaossdj_led_cc_message(ch, (uint8_t)cc, false, msg);
+            send_msg(link, msg, 3);
+        }
+    }
+}

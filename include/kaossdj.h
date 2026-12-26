@@ -29,6 +29,9 @@ KaossDecoder *kaossdj_decoder(KaossLink *link);
 void kaossdj_led_note(KaossLink *link, int deck, uint8_t note, bool on);
 void kaossdj_led_cc(KaossLink *link, int deck, uint8_t cc, bool on);
 
+/* Clear all button, meter and knob LEDs (for startup/reset). */
+void kaossdj_clear_leds(KaossLink *link);
+
 #ifdef __cplusplus
 }
 #endif
