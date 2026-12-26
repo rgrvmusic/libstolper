@@ -19,4 +19,9 @@ cmake -S . -B "$BUILD_DIR" \
     -DKAOSSDJ_BUILD_BACKEND=OFF >/dev/null
 cmake --build "$BUILD_DIR" -j"$(nproc)" >/dev/null
 
-./"$BUILD_DIR/test_protocol"
+PASSED=0
+FAILED=0
+for t in test_protocol test_audio; do
+    if ./"$BUILD_DIR/$t"; then PASSED=$((PASSED+1)); else FAILED=$((FAILED+1)); fi
+done
+[ "$FAILED" -eq 0 ]

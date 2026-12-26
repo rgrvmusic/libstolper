@@ -31,7 +31,7 @@ if(KAOSSDJ_BUILD_BACKEND)
         set(KAOSSDJ_ALSA_TARGET kaossdj_alsa)
     endif()
 
-    add_library(kaossdj STATIC src/kaossdj.c)
+    add_library(kaossdj STATIC src/kaossdj.c src/kaossdj_audio.c)
     target_include_directories(kaossdj PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
     )
@@ -43,6 +43,11 @@ endif()
 if(KAOSSDJ_BUILD_TESTS)
     add_executable(test_protocol tests/test_protocol.c)
     target_include_directories(test_protocol PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+    )
+
+    add_executable(test_audio tests/test_audio.c)
+    target_include_directories(test_audio PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
     )
 endif()
